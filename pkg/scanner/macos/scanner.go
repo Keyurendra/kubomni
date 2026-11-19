@@ -131,12 +131,16 @@ func (s s) Scan(ctx context.Context, mount, vmURI, platform, osType string) (sca
 func (s s) scanFS(ctx context.Context, mount string) (trivyTypes.Report, error) {
 	// Mounted shares are outside the host scan. Keep rootfs mode so Trivy does
 	// not resolve recursive parent POMs in source trees.
-	skipDirs := []string{
-		filepath.Join(mount, "Volumes"),
-		filepath.Join(mount, "System/Volumes/Data/Volumes"),
-	}
+	skipDirs := scanSkipDirs(mount)
 	slog.InfoContext(ctx, "excluding macOS mounted volumes", "paths", skipDirs)
 	return filesystem.ScanRootfs(ctx, mount, s.cacheDir, skipDirs...)
+}
+
+func scanSkipDirs(mount string) []string {
+	return []string{
+		filepath.Join(mount, "Volumes"),
+		filepath.Join(mount, "System/Volumes"),
+	}
 }
 
 func readSystemVersion(root string) (systemVersion, error) {
