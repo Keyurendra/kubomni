@@ -5,6 +5,7 @@ ENV GOPRIVATE=github.com/accuknox/*
 WORKDIR /app
 
 COPY go.mod go.sum ./
+COPY third_party/trivy/go.mod third_party/trivy/go.sum ./third_party/trivy/
 RUN --mount=type=secret,id=gh_token \
     git config --global url."https://$(cat /run/secrets/gh_token)@github.com/".insteadOf "https://github.com/" && \
     go mod download

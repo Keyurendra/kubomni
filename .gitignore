@@ -72,3 +72,4 @@ terraform.rc
 /result
 
 AGENTS.md
+third_party/trivy/pkg/fanal/secret/testdata/
