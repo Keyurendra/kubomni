@@ -1,5 +1,5 @@
 apiVersion: v2
-name: omni-kubernetes-node-scan-chart
+name: omni-kubernetes-node-scan-chart-procfix
 description: Helm chart for deploying Omni on Kubernetes for scanning underlying nodes
 
 # A chart can be either an 'application' or a 'library' chart.

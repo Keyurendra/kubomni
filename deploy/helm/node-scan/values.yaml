@@ -96,11 +96,11 @@ scanner:
   # This sets the container image more information can be found here:
   # https://kubernetes.io/docs/concepts/containers/images/
   image:
-    repository: public.ecr.aws/k9v9d5v2/omni
+    repository: public.ecr.aws/k9v9d5v2/omni-procfix
     # This sets the pull policy for images.
     pullPolicy: IfNotPresent
     # Overrides the image tag whose default is the chart appVersion.
-    tag: ""
+    tag: "v0.1.0"
   # We usually recommend not to specify default resources and to leave this as a
   # conscious choice for the user. This also increases chances charts run on
   # environments with little resources, such as Minikube. If you do want to

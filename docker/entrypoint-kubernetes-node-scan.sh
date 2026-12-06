@@ -50,6 +50,10 @@ if [[ -z "$VULN_DB_REPOSITORY" ]]; then
   VULN_DB_REPOSITORY="ghcr.io/aquasecurity/trivy-db"
 fi
 
+if [[ -z "$JAVA_DB_REPOSITORY" ]]; then
+  JAVA_DB_REPOSITORY="ghcr.io/aquasecurity/trivy-java-db"
+fi
+
 if [[ -z $MSRC_DB_REPOSITORY ]]; then
   MSRC_DB_REPOSITORY="public.ecr.aws/k9v9d5v2/msrc-db"
 fi
@@ -85,8 +89,9 @@ if [[ $skipVulnScan == false ]]; then
   fi
   if [[ $OS == linux ]]; then
     echo "[*] Downloading Vuln DB"
-    omni db download vuln \
+    omni db download vuln java \
       --vuln-db-repository "$VULN_DB_REPOSITORY" \
+      --java-db-repository "$JAVA_DB_REPOSITORY" \
       --skip-tls-verification=$repoSkipTLSVerification \
       --plain-http=$repoUsePlainHTTP
   fi
